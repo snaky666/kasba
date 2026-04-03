@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | الفنون التقليدية</title>
+    <meta name="description" content="Découvrez les arts traditionnels et l'artisanat de la Casbah d'Alger.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="bg-ivory">
+
+    <!-- NAVIGATION (Identical to index) -->
+    <nav class="navbar">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 24 24"><path d="M12,2A10,10,0,1,0,22,12A10,10,0,0,0,12,2Zm0,18A8,8,0,1,1,20,12A8,8,0,0,1,12,20ZM14.33,7.67a1,1,0,0,0-1.41-1.41,7,7,0,1,0,0,11.48,1,1,0,0,0,1.41-1.41,5,5,0,1,1,0-8.66Z"/></svg>
+                روح الجزائر
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Desktop Links -->
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span>
+                </a>
+                <a href="arts.html" class="nav-item">
+                    <span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span>
+                </a>
+                <a href="tourism.html" class="nav-item">
+                    <span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span>
+                </a>
+                <a href="music.html" class="nav-item">
+                    <span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span>
+                </a>
+                <a href="literature.html" class="nav-item">
+                    <span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span>
+                </a>
+                <a href="gallery.html" class="nav-item">
+                    <span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span>
+                </a>
+            </div>
+
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+
+    <!-- MOBILE OVERLAY MENU -->
+    <div class="mobile-nav-overlay">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a>
+            <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts & Artisanat</span></a>
+            <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme Médina</span></a>
+            <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Patrimoine Musical</span></a>
+            <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature & Poésie</span></a>
+            <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie Photo</span></a>
+            <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine Traditionnelle</span></a>
+        </div>
+    </div>
+
+
+    <!-- ARTS HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-arts.jpg'); background-size: cover; background-position: center; position: relative; min-height: 60vh;">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <div class="hero-content" style="position: relative; z-index: 2; background: rgba(158, 51, 9, 0.7); padding: var(--space-3xl) var(--space-xl); border-radius: var(--border-radius-lg); backdrop-filter: blur(5px);">
+            <h1 class="text-arabic text-gold reveal-up" style="font-size: var(--text-4xl); margin-bottom: 5px;">الفنون التقليدية</h1>
+            <h2 class="reveal-up stagger-1" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--ivory); letter-spacing: 2px; text-transform: uppercase;">Arts Traditionnels</h2>
+            <div class="ornament-divider reveal-up stagger-2" style="border-color: var(--gold);">
+                <div class="ornament-divider-inner"></div>
+            </div>
+            <p class="text-arabic reveal-up stagger-3" style="font-size: var(--text-xl); color: var(--plaster);">من يد الحرفي إلى روح المدينة</p>
+        </div>
+    </header>
+
+    <!-- ARTS GRID SECTION (Masonry) -->
+    <section class="section bg-ivory">
+        <div class="container">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">تراث حي</span>
+                <h2 class="text-ink">Trésors de l'Artisanat</h2>
+            </div>
+            
+            <div class="grid-masonry">
+                <!-- Art Card 1: Calligraphy -->
+                <div class="card content-card reveal-up">
+                    <div class="arch-container" style="height: 200px;">
+                        <img src="assets/images/arts/calligraphy.jpg" alt="Calligraphie" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/calligraphy.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--plaster);">
+                        <span class="card-label">Patrimoine Immatériel</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">الخط العربي</h3>
+                        <h4 class="content-card-title-fr">Calligraphie</h4>
+                        <p class="content-card-text text-arabic text-right">فن تجسيد الكلمة، حيث تتراقص الحروف لترسم لوحات تزين جدران المساجد والقصور العثمانية.</p>
+                        <p class="content-card-text" style="font-size: 0.9rem; margin-top: 10px; font-style: italic;">L'art de l'écriture transcendé, ornant les murs des mosquées et des palais ottomans.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 2: Weaving -->
+                <div class="card content-card reveal-up stagger-1">
+                    <div class="arch-container" style="height: 250px;">
+                        <img src="assets/images/arts/weaving.jpg" alt="Tissage" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/weaving.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--ivory);">
+                        <span class="card-label">Textile</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">النسيج</h3>
+                        <h4 class="content-card-title-fr">Tissage (Tapis & Kilim)</h4>
+                        <p class="content-card-text text-arabic text-right">تاريخ منسوج بخيوط الصوف، يحمل رموزا أمازيغية ضاربة في القدم.</p>
+                        <p class="content-card-text" style="font-size: 0.9rem; font-style: italic;">Une histoire tissée en laine, portant des symboles berbères ancestraux.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 3: Pottery -->
+                <div class="card content-card reveal-up stagger-2">
+                    <div class="arch-container" style="height: 180px;">
+                        <img src="assets/images/arts/pottery.jpg" alt="Poterie" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/pottery.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--plaster);">
+                        <span class="card-label">Céramique</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">الفخار</h3>
+                        <h4 class="content-card-title-fr">Poterie et Céramique</h4>
+                        <p class="content-card-text text-arabic text-right">أواني تروي قصة ارتباط الإنسان بالأرض.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 4: Jewelry -->
+                <div class="card content-card reveal-up stagger-1">
+                    <div class="arch-container" style="height: 280px;">
+                        <img src="assets/images/arts/jewelry.jpg" alt="Bijoux Berbères" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/jewelry.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--ivory);">
+                        <span class="card-label">Orfèvrerie</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">المجوهرات الأمازيغية</h3>
+                        <h4 class="content-card-title-fr">Bijoux Berbères en Argent</h4>
+                        <p class="content-card-text text-arabic text-right">حلي من الفضة مدمجة بالمرجان الملون، تمثل هوية وقوة المرأة الجزائرية.</p>
+                        <p class="content-card-text" style="font-size: 0.9rem; font-style: italic;">Bijoux en argent sertis de corail, symbolisant l'identité et la force de la femme algérienne.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 5: Zellige -->
+                <div class="card content-card reveal-up stagger-2">
+                    <div class="arch-container" style="height: 200px;">
+                        <img src="assets/images/arts/zellige.jpg" alt="Zellige" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/zellige.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--plaster);">
+                        <span class="card-label">Architecture</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">الزليج</h3>
+                        <h4 class="content-card-title-fr">Carreaux de Zellige</h4>
+                        <p class="content-card-text text-arabic text-right">فسيفساء هندسية تزين ساحات القصور بنسق رياضي دقيق يعكس التناغم الكوني.</p>
+                    </div>
+                </div>
+
+                <!-- Art Card 6: Miniature -->
+                <div class="card content-card reveal-up stagger-3">
+                    <div class="arch-container" style="height: 220px;">
+                        <img src="assets/images/arts/miniature.jpg" alt="Miniature" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ arts/miniature.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: var(--ivory);">
+                        <span class="card-label">Peinture</span>
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-2xl);">المنمنمات</h3>
+                        <h4 class="content-card-title-fr">Peinture Miniature</h4>
+                        <p class="content-card-text text-arabic text-right">لوحات دقيقة جدا تحكي مشاهد الحياة اليومية والقصص الأسطورية (مثل أعمال محمد راسم).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTISAN SPOTLIGHT -->
+    <section class="section bg-ink grain-overlay text-ivory">
+        <div class="container section-header" style="padding-top:0;">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title text-gold">أعلام الصنعة</span>
+                <h2 style="color: var(--ivory);">Maîtres Artisans</h2>
+            </div>
+            
+            <div class="grid-3" style="text-align: left;">
+                <!-- Artisan 1 -->
+                <div class="card reveal-up" style="background: transparent; border: 2px solid rgba(201,168,76,0.3); border-radius: 4px; padding: var(--space-xl);">
+                    <div class="flex-between" style="border-bottom: 1px dashed rgba(201,168,76,0.3); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+                        <div style="width: 60px; height: 80px; border-radius: 4px; overflow: hidden; position: relative;">
+                            <img src="assets/images/authors/artisan-1.jpg" alt="Artisan 1" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ artisan ]</span>
+                        </div>
+                        <h3 class="text-arabic text-gold" style="font-size: var(--text-2xl); margin:0;">محمد راسم</h3>
+                    </div>
+                    <div style="font-family: var(--font-display); color: var(--plaster); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Maître Enlumineur</div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 0.9rem; line-height: 1.6; margin-top: 15px;">مؤسس مدرسة المنمنمات الجزائرية، حول الفن الصغير إلى سرد تاريخي كبير للقصبة.</p>
+                </div>
+                
+                <!-- Artisan 2 -->
+                <div class="card reveal-up stagger-1" style="background: transparent; border: 2px solid rgba(201,168,76,0.3); border-radius: 4px; padding: var(--space-xl);">
+                    <div class="flex-between" style="border-bottom: 1px dashed rgba(201,168,76,0.3); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+                        <div style="width: 60px; height: 80px; border-radius: 4px; overflow: hidden; position: relative;">
+                            <img src="assets/images/authors/artisan-2.jpg" alt="Artisan 2" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ artisan ]</span>
+                        </div>
+                        <h3 class="text-arabic text-gold" style="font-size: var(--text-2xl); margin:0;">بوعلام الصانع</h3>
+                    </div>
+                    <div style="font-family: var(--font-display); color: var(--plaster); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Maître Dinandier</div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 0.9rem; line-height: 1.6; margin-top: 15px;">نحّات النحاس العتيق، تتوارث عائلته المهنة منذ العهد العثماني في سوق النحاسين.</p>
+                </div>
+
+                <!-- Artisan 3 -->
+                <div class="card reveal-up stagger-2" style="background: transparent; border: 2px solid rgba(201,168,76,0.3); border-radius: 4px; padding: var(--space-xl);">
+                    <div class="flex-between" style="border-bottom: 1px dashed rgba(201,168,76,0.3); padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+                        <div style="width: 60px; height: 80px; border-radius: 4px; overflow: hidden; position: relative;">
+                            <img src="assets/images/authors/artisan-3.jpg" alt="Artisan 3" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ artisan ]</span>
+                        </div>
+                        <h3 class="text-arabic text-gold" style="font-size: var(--text-2xl); margin:0;">زينب النساجة</h3>
+                    </div>
+                    <div style="font-family: var(--font-display); color: var(--plaster); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Maîtresse Tisserande</div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 0.9rem; line-height: 1.6; margin-top: 15px;">حافظة لرموز الزرابي التقليدية، كل خيط تنسجه رواية مستترة عن حياة النساء.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNIQUES ACCORDION -->
+    <section class="section bg-plaster">
+        <div class="container container--narrow">
+            <h2 class="text-center text-ink mb-5" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-2xl);">Techniques Séculaires</h2>
+            
+            <div class="accordion-group">
+                <!-- Accordion 1 -->
+                <div class="accordion-item bg-ivory mb-3 reveal-up" style="border-radius: var(--border-radius-sm); margin-bottom: var(--space-md); box-shadow: var(--shadow-sm);">
+                    <div class="accordion-header flex-between cursor-pointer" style="padding: var(--space-lg) var(--space-xl); cursor: pointer;">
+                        <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin:0;">صناعة النحاس (La Dinanderie)</h3>
+                        <span class="icon" style="font-size: 1.5rem; color: var(--gold);">&#x25BC;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding: 0 var(--space-xl) var(--space-xl) var(--space-xl);">
+                            <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: var(--space-md);">
+                                <p class="text-arabic text-right mb-2">النحت البارز والغائر باستخدام مطارق خاصة وأزاميل لتشكيل أواني ومصابيح وزخارف تعكس الضوء ببراعة.</p>
+                                <p style="font-size: 0.9rem; font-style: italic;">Le repoussé et la ciselure utilisent des marteaux et ciselets spécifiques pour former plateaux, luminaires et décorations qui reflètent magiquement la lumière.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="accordion-item bg-ivory mb-3 reveal-up stagger-1" style="border-radius: var(--border-radius-sm); margin-bottom: var(--space-md); box-shadow: var(--shadow-sm);">
+                    <div class="accordion-header flex-between cursor-pointer" style="padding: var(--space-lg) var(--space-xl); cursor: pointer;">
+                        <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin:0;">ترصيع الخشب (La Marqueterie)</h3>
+                        <span class="icon" style="font-size: 1.5rem; color: var(--gold);">&#x25BC;</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding: 0 var(--space-xl) var(--space-xl) var(--space-xl);">
+                            <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: var(--space-md);">
+                                <p class="text-arabic text-right">تطعيم خشب الجوز الماهوجني بعرق اللؤلؤ والعاج والفضة لصناعة الصناديق والمنابر.</p>
+                                <p style="font-size: 0.9rem; font-style: italic;">Incrustation de bois de noyer et d'acajou avec de la nacre, de l'os ou de l'argent pour la confection de coffrets et de minbars.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Identical to index) -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                        <div class="flex-gap" style="margin-top: var(--space-md); display: flex;">
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf09a;</div>
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf099;</div>
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf16d;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

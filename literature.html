@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | الأدب والشعر</title>
+    <meta name="description" content="Découvrez une littérature algérienne vibrante, née dans les ruelles de la Casbah.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .book-silhouette {
+            width: 40px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 2px 5px 5px 2px;
+            position: absolute;
+            opacity: 0.15;
+            box-shadow: inset 5px 0 0 rgba(0,0,0,0.2);
+        }
+        .author-card {
+            background: var(--ivory);
+            border: 1px solid var(--plaster);
+            padding: var(--space-xl);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.4s;
+            overflow: hidden;
+        }
+        .author-card::before {
+            content:'';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(201,168,76,0.3);
+            pointer-events: none;
+        }
+        .author-card:hover {
+            transform: translateY(-10px);
+        }
+        .author-portrait {
+            width: 120px;
+            height: 150px;
+            border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+            margin: 0 auto var(--space-lg) auto;
+            background: linear-gradient(135deg, var(--plaster), var(--gold));
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+        .quote-wall-item {
+            padding: var(--space-4xl) var(--space-2xl);
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .sepia-filter {
+            filter: sepia(0.6) contrast(1.1) brightness(0.9);
+        }
+    </style>
+</head>
+<body class="bg-plaster grain-overlay">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar text-ivory">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">روح الجزائر</a>
+            <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span></a>
+                <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span></a>
+                <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span></a>
+                <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span></a>
+                <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span></a>
+                <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span></a>
+                <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span></a>
+            </div>
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav-overlay"><div class="mobile-nav-links"><a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a></div></div>
+
+    <!-- LITERATURE HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-literature.jpg'); background-size: cover; background-position: center; position: relative; min-height: 50vh; color: var(--ivory);">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <!-- Floating books background -->
+        <div style="position: absolute; inset:0; pointer-events:none; overflow:hidden; z-index: 1;">
+            <div class="book-silhouette anim-float" style="top:20%; left:15%; transform:rotate(-15deg);"></div>
+            <div class="book-silhouette anim-float-complex" style="top:60%; left:80%; transform:rotate(25deg); background:var(--terracotta);"></div>
+            <div class="book-silhouette anim-float" style="top:30%; left:70%; transform:rotate(10deg); animation-delay:1.5s;"></div>
+            <div class="book-silhouette anim-float-complex" style="top:50%; left:25%; transform:rotate(-5deg); background:var(--casbah-blue); animation-delay:2s;"></div>
+        </div>
+
+        <div class="hero-content" style="position: relative; z-index: 2; background: rgba(245,240,232,0.9); padding: var(--space-2xl); border-radius: var(--border-radius-lg); backdrop-filter: blur(10px);">
+            <h1 class="text-arabic text-ink reveal-up" style="font-size: var(--text-4xl); margin-bottom: 5px;">الأدب والنشر</h1>
+            <h2 class="reveal-up stagger-1" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--terracotta); letter-spacing: 2px; text-transform: uppercase;">Littérature & Poésie</h2>
+            <div class="ornament-divider reveal-up stagger-2" style="border-color: var(--gold);"><div class="ornament-divider-inner"></div></div>
+            <p class="text-arabic reveal-up stagger-3" style="font-size: var(--text-xl); color: rgba(26,18,8,0.7);">حبر سال في أزقة القصبة ليروي قصة شعب</p>
+        </div>
+    </header>
+
+    <!-- AUTHOR SHOWCASE -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">أقلام خالدة</span>
+                <h2 class="text-ink">Grandes Voix Plurielles</h2>
+            </div>
+            
+            <div class="grid-3 text-center">
+                <!-- Author 1 -->
+                <div class="author-card reveal-up stagger-1">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/kateb-yacine.jpg" alt="Kateb Yacine" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/kateb-yacine.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">كاتب ياسين</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Kateb Yacine</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">مؤسس الأدب الجزائري الحديث باللغة الفرنسية.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> Nedjma (1956)
+                    </div>
+                </div>
+
+                <!-- Author 2 -->
+                <div class="author-card reveal-up stagger-2">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/assia-djebar.jpg" alt="Assia Djebar" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/assia-djebar.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">آسيا جبار</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Assia Djebar</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">صوت المرأة الجزائرية، وعضوة الأكاديمية الفرنسية.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> L'Amour, la fantasia
+                    </div>
+                </div>
+
+                <!-- Author 3 -->
+                <div class="author-card reveal-up stagger-3">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/mohammed-dib.jpg" alt="Mohammed Dib" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/mohammed-dib.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">محمد ديب</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Mohammed Dib</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">روائي الثورة والحياة الشعبية في ثلاثيته الشهيرة.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> La Grande Maison (1952)
+                    </div>
+                </div>
+
+                <!-- Author 4 -->
+                <div class="author-card reveal-up stagger-1 mt-4">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/mouloud-feraoun.jpg" alt="Mouloud Feraoun" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/mouloud-feraoun.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">مولود فرعون</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Mouloud Feraoun</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">شهيد الكلمة، مصور حياة الفلاحين والمهمشين.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> Le Fils du pauvre
+                    </div>
+                </div>
+
+                <!-- Author 5 -->
+                <div class="author-card reveal-up stagger-2 mt-4">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/malek-haddad.jpg" alt="Malek Haddad" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/malek-haddad.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">مالك حداد</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Malek Haddad</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">شاعر المنفى الصامت، توقف عن الكتابة بالفرنسية تضامناً.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> L'Élève et la Leçon
+                    </div>
+                </div>
+
+                <!-- Author 6 -->
+                <div class="author-card reveal-up stagger-3 mt-4">
+                    <div style="position: relative;">
+                        <img src="assets/images/authors/rachid-boudjedra.jpg" alt="Rachid Boudjedra" class="author-portrait" style="object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ authors/rachid-boudjedra.jpg ]</span>
+                    </div>
+                    <h3 class="text-arabic text-terracotta" style="font-size: var(--text-2xl); margin-bottom:5px;">رشيد بوجدرة</h3>
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--ink); margin-bottom: 20px;">Rachid Boudjedra</h4>
+                    <p class="text-arabic" style="font-size:0.9rem; color: rgba(26,18,8,0.7);">روائي ومفكر، يعكس تناقضات المجتمع عبر أسلوبه الجريء والمميز.</p>
+                    <div style="margin-top: 20px; border-top: 1px dotted rgba(0,0,0,0.1); padding-top: 15px;">
+                        <span style="font-family: var(--font-display); font-weight: bold; font-style: italic;">Œuvre majeure:</span> La Répudiation (1969)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE WALL -->
+    <section class="section" style="padding: 0;">
+        
+        <!-- Quote 1 -->
+        <div class="quote-wall-item bg-terracotta text-ivory reveal-up">
+            <div class="container container--narrow">
+                <blockquote class="text-arabic" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.5; margin-bottom: var(--space-xl);">
+                    "لم أكن يوماً إلا سليل الرياح، أطارد النجمة التي لا تُطال."
+                </blockquote>
+                <div style="font-family: var(--font-display); font-size: var(--text-lg); color: var(--gold); letter-spacing: 2px;">— KATEB YACINE</div>
+            </div>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="quote-wall-item bg-casbah-blue text-ivory reveal-up">
+            <div class="container container--narrow">
+                <blockquote class="text-arabic" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.5; margin-bottom: var(--space-xl);">
+                    "الكتابة بلغة أجنبية هي عبور مستمر لمسافات الفقدان."
+                </blockquote>
+                <div style="font-family: var(--font-display); font-size: var(--text-lg); color: var(--gold); letter-spacing: 2px;">— ASSIA DJEBAR</div>
+            </div>
+        </div>
+
+        <!-- Quote 3 -->
+        <div class="quote-wall-item bg-ink text-ivory reveal-up">
+            <div class="container container--narrow">
+                <blockquote class="text-arabic" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.5; margin-bottom: var(--space-xl);">
+                    "النيل من الذاكرة هو أشد أشكال القتل فظاعة."
+                </blockquote>
+                <div style="font-family: var(--font-display); font-size: var(--text-lg); color: var(--gold); letter-spacing: 2px;">— MOHAMMED DIB</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PUBLICATIONS ARCHIVE -->
+    <section class="section bg-ivory">
+        <div class="container">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title text-gold">أرشيف الصحافة</span>
+                <h2 class="text-ink">Publications Historiques</h2>
+            </div>
+            
+            <div class="grid-4">
+                <div class="card reveal-up sepia-filter">
+                    <div style="height: 250px; background:var(--plaster); border-bottom: 3px solid var(--ink); padding: var(--space-lg); text-align:center; display:flex; flex-direction:column; justify-content:space-between;">
+                        <h3 style="font-family: var(--font-display); font-size: 2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 5px 0;">EL MOUDJAHID</h3>
+                        <p style="font-size: 0.8rem;">Organe central du FLN - 1956</p>
+                    </div>
+                </div>
+                
+                <div class="card reveal-up stagger-1 sepia-filter">
+                    <div style="height: 250px; background:var(--ivory); border-bottom: 3px solid var(--ink); padding: var(--space-lg); text-align:center; display:flex; flex-direction:column; justify-content:space-between;">
+                        <h3 style="font-family: var(--font-display); font-size: 1.2rem; color:var(--terracotta);">Révolution Africaine</h3>
+                        <p style="font-size: 0.8rem;">Revue politique et culturelle</p>
+                    </div>
+                </div>
+
+                <div class="card reveal-up stagger-2 sepia-filter">
+                    <div style="height: 250px; background:var(--plaster); border-bottom: 3px solid var(--ink); padding: var(--space-lg); text-align:center; display:flex; flex-direction:column; justify-content:space-between;">
+                        <h3 class="text-arabic" style="font-size: 3rem; color:var(--casbah-blue);">البصائر</h3>
+                        <p style="font-size: 0.8rem;">جمعية العلماء المسلمين - 1935</p>
+                    </div>
+                </div>
+
+                <div class="card reveal-up stagger-3 sepia-filter">
+                    <div style="height: 250px; background:var(--ivory); border-bottom: 3px solid var(--ink); padding: var(--space-lg); text-align:center; display:flex; flex-direction:column; justify-content:space-between;">
+                        <h3 style="font-family: var(--font-display); font-size: 2rem;">L'Avenir</h3>
+                        <p style="font-size: 0.8rem;">Journal culturel et littéraire</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

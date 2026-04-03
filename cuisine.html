@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | المطبخ التقليدي</title>
+    <meta name="description" content="Savourez l'art culinaire algérien, de ses couscous ancestraux à ses pâtisseries au miel.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .spice-text-bg {
+            position: absolute;
+            font-family: var(--font-arabic);
+            font-size: 8rem;
+            color: var(--ivory);
+            opacity: 0.05;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        
+        .recipe-card-front, .recipe-card-back {
+            background-color: var(--plaster);
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(201,168,76,0.3);
+            /* Aged paper effect */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .recipe-card-front::after {
+            content: "↓ VIRTUAL FLIP ↓";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            opacity: 0.4;
+            letter-spacing: 2px;
+        }
+        
+        .recipe-list {
+            padding: 0;
+            list-style: none;
+            margin-top: var(--space-md);
+            flex-grow: 1;
+        }
+        .recipe-list li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-align: right;
+            padding-right: 20px;
+            padding-left: 0;
+        }
+        .recipe-list li::before {
+            content: '☽';
+            position: absolute;
+            right: 0;
+            color: var(--terracotta);
+            font-size: 0.8rem;
+        }
+        
+        .recipe-card-back {
+            background-color: var(--ivory);
+            text-align: right;
+            overflow-y: auto;
+        }
+        
+        .spice-jar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+        .spice-jar-wrapper:hover {
+            transform: translateY(-10px);
+        }
+        .spice-jar {
+            width: 60px;
+            height: 80px;
+            border-radius: 5px 5px 20px 20px;
+            position: relative;
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2), 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .spice-jar::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            right: 10px;
+            height: 15px;
+            background: #d3b890; /* Cork lid */
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .tea-glass {
+            width: 100px;
+            height: 160px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, transparent 30%, rgba(201,168,76,0.8) 30%, var(--gold) 100%);
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.1);
+        }
+        .tea-glass::before {
+            content:'';
+            position: absolute;
+            bottom: 20px; left: 10px; right: 10px; height: 30px;
+            background: rgba(0,100,0,0.4); /* Mint leaves hint */
+            filter: blur(5px);
+            border-radius: 50%;
+        }
+        .steam {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            width: 20px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: rise 3s infinite ease-in;
+            opacity: 0;
+            transform: translateX(-50%);
+        }
+        .steam:nth-child(2) { animation-delay: 1s; left: 30%; height: 70px; }
+        .steam:nth-child(3) { animation-delay: 2s; left: 70%; height: 40px; }
+        @keyframes rise {
+            0% { transform: translate(-50%, 20px) scale(0.8); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translate(-50%, -40px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-ivory text-ink">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">روح الجزائر</a>
+            <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span></a>
+                <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span></a>
+                <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span></a>
+                <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span></a>
+                <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span></a>
+                <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span></a>
+                <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span></a>
+            </div>
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav-overlay"><div class="mobile-nav-links"><a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a></div></div>
+
+
+    <!-- CUISINE HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-cuisine.jpg'); background-size: cover; background-position: center; min-height: 50vh; overflow: hidden; position: relative;">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <!-- Floating spice names -->
+        <div class="spice-text-bg anim-float-complex" style="top: -20px; left: -50px; animation-duration: 20s; z-index: 1;">زعفران</div>
+        <div class="spice-text-bg anim-float" style="top: 150px; right: -20px; animation-duration: 15s; z-index: 1;">قرفة</div>
+        <div class="spice-text-bg anim-float-complex" style="bottom: -50px; left: 30%; animation-duration: 25s; animation-delay: 5s; z-index: 1;">رأس الحانوت</div>
+
+        <div class="hero-content" style="z-index: 2; position: relative; background: rgba(193, 68, 14, 0.8); padding: var(--space-2xl); border-radius: var(--border-radius-lg); backdrop-filter: blur(5px);">
+            <h1 class="text-arabic text-gold reveal-up" style="font-size: var(--text-4xl); margin-bottom: 5px;">المطبخ التقليدي</h1>
+            <h2 class="reveal-up stagger-1" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--ivory); letter-spacing: 2px; text-transform: uppercase;">Art Culinaire</h2>
+            <div class="ornament-divider reveal-up stagger-2" style="border-color: var(--gold);"><div class="ornament-divider-inner"></div></div>
+            <p class="text-arabic reveal-up stagger-3" style="font-size: var(--text-xl); color: var(--plaster);">عطر التوابل وحلاوة العسل في لوحة مذاق لا تنسى</p>
+        </div>
+    </header>
+
+    <!-- RECIPE CARDS GRID -->
+    <section class="section bg-ivory">
+        <div class="container">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">أطباق تتوارثها الأجيال</span>
+                <h2 class="text-ink">Le Carnet de Recettes</h2>
+            </div>
+            
+            <div class="grid-4">
+                <!-- Dish 1: Couscous -->
+                <div class="flip-card-container reveal-up" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">الكسكسي</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Couscous Algérois</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★</span>★</span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 2h 30m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>سميد متوسط (دقيق القمح)</li>
+                                <li>لحم غنم أو دجاج</li>
+                                <li>خضار (كوسة، لفت، جزر)</li>
+                                <li>حمص منقوع</li>
+                                <li>قرفة وفلفل أسود</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/couscous.jpg" alt="Couscous" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/couscous.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">يطهى المرق باللحم والخضار في القدر السفلي. يبخر الكسكسي ثلاث مرات في الكسكاس أعلى القدر مع دهنه بالسمن الطبيعي في المرحلة الأخيرة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 2: Chakhchoukha -->
+                <div class="flip-card-container reveal-up stagger-1" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">الشخشوخة</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Chakhchoukha</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★★</span></span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 3h 00m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>عجائن رقيقة ممزقة باليد</li>
+                                <li>لحم غنم ودجاج</li>
+                                <li>طماطم وبصل</li>
+                                <li>فلفل حار وحمص</li>
+                                <li>رأس الحانوت (بهار)</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/chakhchoukha.jpg" alt="Chakhchoukha" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/chakhchoukha.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">طبق احتفالي أصيل، يعتمد على طهي مرق أحمر حار باللحم وسقيه على الرقاق الممزق حديثاً، يقدم مزيناً بالبيض المسلوق والفلفل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 3: Rechta -->
+                <div class="flip-card-container reveal-up stagger-2" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">الرشتة</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Rechta Algéroise</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★</span>★</span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 2h 00m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>معكرونة طازجة (رشتة)</li>
+                                <li>دجاج</li>
+                                <li>لفت وحمص</li>
+                                <li>قرفة مطحونة</li>
+                                <li>ماء الزهر</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/rechta.jpg" alt="Rechta" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/rechta.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">يطهى مرق أبيض خفيف بنكهة القرفة واللفت، وتبخر خيوط الرشتة مثل الكسكسي. يزين الطبق بالقرفة والدجاج المحمر.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 4: Chorba -->
+                <div class="flip-card-container reveal-up stagger-3" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">الشربة</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Chorba Frik</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★</span>★★</span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 1h 30m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>لحم غنم مفروم ومقطع</li>
+                                <li>فريكة (قمح أخضر محمص)</li>
+                                <li>كسبر ونعناع طازج</li>
+                                <li>طماطم مبشورة</li>
+                                <li>كرافس</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/chorba.jpg" alt="Chorba" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/chorba.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">ملكة مائدة رمضان. تحمّس المكونات جيداً ثم يضاف الماء والفريك لتنضج على نار هادئة حتى تتخثر. ترش بالكسبرة والنعناع.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 5: Brik -->
+                <div class="flip-card-container reveal-up mt-4" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">البريك</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Brik Annabi</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★</span>★</span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 30m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>أوراق الديول</li>
+                                <li>بطاطا مهروسة</li>
+                                <li>لحم مفروم أو تونة</li>
+                                <li>بيضة كاملة</li>
+                                <li>بصل ومعدنوس</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/brik.jpg" alt="Brik" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/brik.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">تفرد ورقة الديول، يوضع خليط البطاطا واللحم مع إحداث حفرة لكسر البيضة نيئة بداخلها. تطوى على شكل مربع وتقلى فوراً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 6: Makroud -->
+                <div class="flip-card-container reveal-up stagger-1 mt-4" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">المقروض</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Makroud au Miel</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★★</span></span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 2h 00m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>سميد متوسط وخشن</li>
+                                <li>غرس (عجينة التمر)</li>
+                                <li>سمن مذاب</li>
+                                <li>ماء الزهر</li>
+                                <li>عسل للتعسيل</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/makroud.jpg" alt="Makroud" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/makroud.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">يبسس السميد بالسمن، يحشى بعجينة التمر، يقطع معينات، يزين بالطابع، ثم يقلى وينقع مباشرة في العسل الدافئ بماء الزهر.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 7: Kalb El Louz -->
+                <div class="flip-card-container reveal-up stagger-2 mt-4" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">قلب اللوز</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Kalb El Louz</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★★</span></span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 1h + Repos</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>سميد خشن جداً</li>
+                                <li>سكر وماء الزهر</li>
+                                <li>لوز مطحون للحشو</li>
+                                <li>سمن</li>
+                                <li>شربات للسقي</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/kalb-el-louz.jpg" alt="Kalb El Louz" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/kalb-el-louz.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">يمزج السميد والسكر ويترك ليرتاح. يحشى باللوز ويخبز حتى يحمر، ثم يسقى بالشاربات الباردة فور خروجه من الفرن ليصبح هشاً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 8: Baklava -->
+                <div class="flip-card-container reveal-up stagger-3 mt-4" style="height: 380px;">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: 2rem; margin-bottom: 5px;">البقلاوة</h3>
+                            <div class="text-terracotta mb-3" style="font-family: var(--font-display); letter-spacing:1px; border-bottom:1px solid rgba(0,0,0,0.1); padding-bottom:10px;">Baklawa Algérienne</div>
+                            <div class="flex-between" style="font-size: 0.8rem; margin-bottom: 15px;">
+                                <span><span style="color:var(--gold);">★★★</span></span>
+                                <div><span style="color:var(--terracotta);">⏳</span> 4h 00m</div>
+                            </div>
+                            <ul class="recipe-list text-arabic">
+                                <li>عجينة ورقية تقليدية</li>
+                                <li>لوز وجوز مطحون</li>
+                                <li>سمن صافي</li>
+                                <li>ماء الورد/الزهر</li>
+                                <li>عسل طبيعي</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back flex-col" style="justify-content: flex-start;">
+                            <img src="assets/images/cuisine/baklava.jpg" alt="Baklava" style="width: 100%; height: 140px; object-fit: cover; border-radius: var(--border-radius-sm); margin-bottom: 15px;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/baklava.jpg ]</span>
+                            <h4 class="text-arabic text-gold mb-2" style="font-size: 1.3rem;">طريقة التحضير</h4>
+                            <p class="text-arabic" style="font-size:0.9rem; line-height: 1.6; flex-grow: 1;">تُفرد 7 طبقات رقيقة أسفل الحشو، و7 فوقه مع دهن السمن بينها. تقطع معينات وتزين باللوز، تخبز ببطء وتسقى بالعسل فور خروجها.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPICE PALETTE -->
+    <section class="section" style="background: rgba(201,168,76,0.1);">
+        <div class="container text-center">
+            <div class="section-title-wrap reveal-up" style="margin-bottom: var(--space-2xl);">
+                <h2 class="text-arabic text-terracotta" style="font-size: var(--text-3xl);">جواهر العطار</h2>
+                <span class="subtitle text-ink">Couleurs et Saveurs de la Casbah</span>
+            </div>
+            
+            <div class="flex-center" style="flex-wrap: wrap; gap: var(--space-3xl); margin-top: var(--space-3xl);">
+                
+                <div class="spice-jar-wrapper reveal-up" style="position: relative;">
+                    <img src="assets/images/spices/ras-el-hanout.jpg" alt="Ras El Hanout" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/ras-el-hanout.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">رأس الحانوت</div>
+                    <div class="caption">Ras El Hanout</div>
+                </div>
+
+                <div class="spice-jar-wrapper reveal-up stagger-1" style="position: relative;">
+                    <img src="assets/images/spices/cumin.jpg" alt="Cumin" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/cumin.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">الكمون</div>
+                    <div class="caption">Cumin</div>
+                </div>
+
+                <div class="spice-jar-wrapper reveal-up stagger-2" style="position: relative;">
+                    <img src="assets/images/spices/coriander.jpg" alt="Coriandre" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/coriander.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">الكزبرة</div>
+                    <div class="caption">Coriandre</div>
+                </div>
+
+                <div class="spice-jar-wrapper reveal-up stagger-3" style="position: relative;">
+                    <img src="assets/images/spices/saffron.jpg" alt="Safran" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/saffron.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">الزعفران</div>
+                    <div class="caption">Safran</div>
+                </div>
+
+                <div class="spice-jar-wrapper reveal-up stagger-4" style="position: relative;">
+                    <img src="assets/images/spices/paprika.jpg" alt="Paprika" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/paprika.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">العكري</div>
+                    <div class="caption">Paprika (Rouge)</div>
+                </div>
+
+                <div class="spice-jar-wrapper reveal-up stagger-5" style="position: relative;">
+                    <img src="assets/images/spices/cinnamon.jpg" alt="Cannelle" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none; font-size: 0.5rem;">[ spices/cinnamon.jpg ]</span>
+                    <div class="text-arabic text-ink font-weight-bold mt-2">القرفة</div>
+                    <div class="caption">Cannelle</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEA CEREMONY -->
+    <section class="section bg-ink text-ivory">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="flex-center reveal-up" style="position: relative;">
+                <img src="assets/images/cuisine/mint-tea.jpg" alt="Mint Tea" style="width: 100%; max-width: 400px; border-radius: var(--border-radius-lg); transform: rotate(-3deg); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 3px solid rgba(255,255,255,0.1);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                <span class="img-placeholder" style="display: none; transform: rotate(-3deg);">[ cuisine/mint-tea.jpg ]</span>
+            </div>
+            
+            <div class="reveal-right">
+                <h2 class="text-arabic text-gold" style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">براد الشاي بالنعناع</h2>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--plaster); font-style: italic; margin-bottom: var(--space-xl);">Le Thé à la Menthe : Un Art de Vivre</h3>
+                
+                <p class="text-arabic text-right mb-4" style="font-size: 1.2rem; line-height: 1.8;">لا تكتمل الضيافة في القصبة إلا بصينية النحاس التي تحمل إبريق الشاي المرصع، والكؤوس الصغيرة. الشاي الجزائري ثقيل، غني برائحة النعناع الأخضر، ويزداد حلاوة بقطرات ماء الزهر، ويفضل دائماً تناوله مع مقروط العسل أو قلب اللوز.</p>
+                <p class="text-plaster" style="font-size: 0.95rem;">Plus qu'une boisson, le thé à la menthe est le cœur de l'hospitalité algérienne. Servie sur un plateau de cuivre, son infusion mousseuse parfumée à la fleur d’oranger rassemble familles et amis après le dîner ou au milieu de l'après-midi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | معرض الصور</title>
+    <meta name="description" content="Galerie photo : l'architecture, les habitants et l'âme de la Casbah d'Alger.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .gallery-filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-3xl);
+        }
+        .gallery-grid {
+            columns: 1;
+            column-gap: var(--space-md);
+        }
+        @media (min-width: 600px) { .gallery-grid { columns: 2; } }
+        @media (min-width: 900px) { .gallery-grid { columns: 3; } }
+        @media (min-width: 1200px) { .gallery-grid { columns: 4; } }
+        
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: var(--space-md);
+            position: relative;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        .gallery-item .arch-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: inherit;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,18,8,0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--space-lg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -10px);
+            color: var(--gold);
+            font-size: 2rem;
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-ivory">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">روح الجزائر</a>
+            <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span></a>
+                <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span></a>
+                <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span></a>
+                <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span></a>
+                <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span></a>
+                <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span></a>
+                <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span></a>
+            </div>
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav-overlay"><div class="mobile-nav-links"><a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a></div></div>
+
+    <!-- GALLERY HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-gallery.jpg'); background-size: cover; background-position: center; min-height: 40vh; position: relative;">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <!-- Grid of colored tiles overlapping background -->
+        <div style="position: absolute; inset:0; display:grid; grid-template-columns: repeat(10, 1fr); opacity: 0.1; z-index: 1;">
+            <div style="background: var(--terracotta);"></div><div style="background: var(--mosaic-teal);"></div><div></div><div style="background: var(--gold);"></div><div></div><div></div><div style="background: var(--plaster);"></div><div></div><div style="background: var(--terracotta);"></div><div></div>
+            <div></div><div style="background: var(--gold);"></div><div></div><div style="background: var(--casbah-blue);"></div><div></div><div style="background: var(--terracotta);"></div><div></div><div></div><div style="background: var(--mosaic-teal);"></div><div></div>
+        </div>
+        
+        <h1 class="text-arabic text-gold reveal-up" style="font-size: var(--text-hero); z-index: 2; position: relative;">معرض الصور</h1>
+    </header>
+
+    <!-- GALLERY SECTION -->
+    <section class="section bg-ivory">
+        <div class="container container--wide">
+            
+            <!-- Filters -->
+            <div class="gallery-filter-bar reveal-up">
+                <button class="btn filter-btn active bg-gold text-ink" style="border-radius: 20px;" data-filter="all">Toutes | الكل</button>
+                <button class="btn btn-ghost filter-btn" style="border-radius: 20px;" data-filter="arch">Architecture | العمارة</button>
+                <button class="btn btn-ghost filter-btn" style="border-radius: 20px;" data-filter="people">Habitants | الناس</button>
+                <button class="btn btn-ghost filter-btn" style="border-radius: 20px;" data-filter="market">Souks | الأسواق</button>
+                <button class="btn btn-ghost filter-btn" style="border-radius: 20px;" data-filter="interior">Intérieurs | الداخل</button>
+            </div>
+
+            <!-- Masonry Grid with Placeholders -->
+            <div class="gallery-grid">
+                
+                <!-- Generating exact 20 local items dynamically -->
+                <script>
+                    const categories = [
+                        { id: 'arch', folder: 'architecture', prefix: 'arch-', count: 8, ar: 'عمارة القصبة', fr: 'Architecture de la Casbah' },
+                        { id: 'people', folder: 'people', prefix: 'people-', count: 4, ar: 'سكان القصبة', fr: 'Habitants de la Casbah' },
+                        { id: 'market', folder: 'markets', prefix: 'market-', count: 4, ar: 'السوق الجزائري', fr: 'Marché algérien' },
+                        { id: 'interior', folder: 'interiors', prefix: 'interior-', count: 4, ar: 'داخل تقليدي', fr: 'Intérieur traditionnel' }
+                    ];
+
+                    let items = [];
+                    categories.forEach(cat => {
+                        for(let i=1; i<=cat.count; i++) {
+                            let numStr = i.toString().padStart(2, '0');
+                            items.push({
+                                cat: cat.id,
+                                path: `gallery/${cat.folder}/${cat.prefix}${numStr}.jpg`,
+                                ar: cat.ar,
+                                fr: cat.fr
+                            });
+                        }
+                    });
+
+                    // Randomize items to mix categories visually
+                    for (let i = items.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [items[i], items[j]] = [items[j], items[i]];
+                    }
+
+                    items.forEach((item, index) => {
+                        const randHeight = Math.floor(Math.random() * 401) + 400; // purely for structural placeholder appearance if desired, though object-fit or inherent ratio works better. We'll just define a base height to keep masonry looking good when missing:
+                        document.write(`
+                            <div class="gallery-item reveal-up stagger-${(index%4)+1}" data-category="${item.cat}">
+                                <div style="min-height: ${randHeight}px; position:relative;">
+                                    <img src="assets/images/${item.path}" alt="${item.fr}" class="arch-image" loading="lazy" style="height:${randHeight}px; object-fit:cover;" onerror="this.parentElement.classList.add('img-missing')">
+                                    <span class="img-placeholder" style="display: none;">[ ${item.path} ]</span>
+                                </div>
+                                <div class="gallery-overlay">
+                                    <div class="gallery-overlay-icon">⛶</div>
+                                    <h3 class="gallery-overlay-ar text-arabic text-gold" style="font-size: 1.5rem; margin:0;">${item.ar}</h3>
+                                    <p class="gallery-overlay-fr text-ivory caption" style="margin:0;">${item.fr}</p>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>

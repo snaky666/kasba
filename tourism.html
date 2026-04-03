@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | السياحة والمعالم</title>
+    <meta name="description" content="Découvrez les sites historiques incontournables de la Casbah d'Alger.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="bg-ivory">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 24 24"><path d="M12,2A10,10,0,1,0,22,12A10,10,0,0,0,12,2Zm0,18A8,8,0,1,1,20,12A8,8,0,0,1,12,20ZM14.33,7.67a1,1,0,0,0-1.41-1.41,7,7,0,1,0,0,11.48,1,1,0,0,0,1.41-1.41,5,5,0,1,1,0-8.66Z"/></svg>
+                روح الجزائر
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span></a>
+                <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span></a>
+                <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span></a>
+                <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span></a>
+                <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span></a>
+                <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span></a>
+                <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span></a>
+            </div>
+
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+
+    <!-- MOBILE OVERLAY MENU -->
+    <div class="mobile-nav-overlay"><div class="mobile-nav-links"><a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a><a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts & Artisanat</span></a><a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme Médina</span></a><a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Patrimoine Musical</span></a><a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature & Poésie</span></a><a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie Photo</span></a><a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine Traditionnelle</span></a></div></div>
+
+    <!-- TOURISM HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-tourism.jpg'); background-size: cover; background-position: center; position: relative; min-height: 60vh;">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <!-- Animated map pins floating -->
+        <div style="position: absolute; inset:0; overflow:hidden; pointer-events:none; z-index: 1;">
+            <div class="anim-float" style="position:absolute; top:30%; left:20%; font-size: 3rem; color:var(--gold); opacity:0.6;">📍</div>
+            <div class="anim-float-complex" style="position:absolute; top:60%; left:70%; font-size: 4rem; color:var(--ivory); opacity:0.4;">📍</div>
+            <div class="anim-float" style="position:absolute; top:20%; left:80%; font-size: 2rem; color:var(--terracotta); opacity:0.6; animation-delay: 2s;">📍</div>
+        </div>
+        
+        <div class="hero-content" style="z-index: 2; position: relative;">
+            <h1 class="text-arabic text-ivory reveal-up" style="font-size: var(--text-4xl); margin-bottom: 5px;">المعالم السياحية</h1>
+            <h2 class="reveal-up stagger-1" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--gold); letter-spacing: 2px; text-transform: uppercase;">Lieux Historiques</h2>
+            <div class="ornament-divider reveal-up stagger-2" style="border-color: var(--gold);"><div class="ornament-divider-inner"></div></div>
+            <p class="text-arabic reveal-up stagger-3" style="font-size: var(--text-xl); color: var(--plaster);">رحلة عبر الزمن في أزقة المدينة العتيقة</p>
+        </div>
+    </header>
+
+    <!-- VISITOR INFO STRIP -->
+    <section class="section" style="padding: 0;">
+        <div class="container container--wide flex-between" style="background: var(--casbah-blue); color: var(--ivory); padding: var(--space-xl) var(--space-2xl); gap: var(--space-xl); flex-wrap: wrap;">
+            
+            <div class="flex-center flex-gap reveal-up stagger-1" style="min-width: 200px;">
+                <span style="font-size: 2rem; color: var(--gold);">&#9728;</span> <!-- Sun -->
+                <div>
+                    <div class="text-arabic" style="font-size: var(--text-lg); font-weight:700;">أفضل وقت للزيارة</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">الربيع أو الخريف | Printemps / Automne</div>
+                </div>
+            </div>
+            
+            <div class="flex-center flex-gap reveal-up stagger-2" style="min-width: 200px;">
+                <span style="font-size: 2rem; color: var(--gold);">&#x1F4B5;</span> <!-- Money -->
+                <div>
+                    <div class="text-arabic" style="font-size: var(--text-lg); font-weight:700;">رسوم الدخول</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">متاح للعموم | Entrée gratuite (rues)</div>
+                </div>
+            </div>
+
+            <div class="flex-center flex-gap reveal-up stagger-3" style="min-width: 200px;">
+                <span style="font-size: 2rem; color: var(--gold);">&#x1F465;</span> <!-- Guides -->
+                <div>
+                    <div class="text-arabic" style="font-size: var(--text-lg); font-weight:700;">الجولات المصحوبة</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">يوصى بها بشدة | Fortement recommandé</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LANDMARKS GRID -->
+    <section class="section bg-ivory">
+        <div class="container">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">كنوز معمارية</span>
+                <h2 class="text-ink">Sites Incontournables</h2>
+            </div>
+            
+            <div class="grid-4">
+                <!-- Landmark 1 -->
+                <div class="card content-card reveal-up stagger-1">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">1612</span>
+                        <img src="assets/images/tourism/ketchaoua.jpg" alt="Ketchaoua Mosque" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/ketchaoua.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">مسجد كتشاوة</h3>
+                        <h4 class="content-card-title-fr">Ketchaoua Mosque</h4>
+                        <p class="content-card-text text-arabic text-right">تحفة تجمع بين العمارة البيزنطية والمغاربية، شهدت أحداثا فارقة في تاريخ الجزائر.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 2 -->
+                <div class="card content-card reveal-up stagger-2">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">1791</span>
+                        <img src="assets/images/tourism/dar-hassan.jpg" alt="Dar Hassan Pacha" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/dar-hassan.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">دار حسن باشا</h3>
+                        <h4 class="content-card-title-fr">Dar Hassan Pacha</h4>
+                        <p class="content-card-text text-arabic text-right">قصر شتوي للداي، يتميز بواجهته القوطية وداخله المغربي الفاخر والمزخرف بالزليج الملون.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 3 -->
+                <div class="card content-card reveal-up stagger-3">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">1570</span>
+                        <img src="assets/images/tourism/museum.jpg" alt="Musée des Arts et Traditions" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/museum.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">دار خداوج العمياء</h3>
+                        <h4 class="content-card-title-fr">Musée des Arts et Traditions</h4>
+                        <p class="content-card-text text-arabic text-right">قصر تحول لمتحف، تروي أسطورة مالكته قصة جمال أعمى بصيرتها لفرط التركيز في مرآتها.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 4 -->
+                <div class="card content-card reveal-up stagger-4">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">XVIe</span>
+                        <img src="assets/images/tourism/palace.jpg" alt="Palais du Peuple" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/palace.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">القصر الشعبي</h3>
+                        <h4 class="content-card-title-fr">Palais du Peuple</h4>
+                        <p class="content-card-text text-arabic text-right">مقر الحكام العثمانيين سابقا، تحفة معمارية تتوسطها حدائق مورقة مزينة بنوافير أندلسية فريدة.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 5 -->
+                <div class="card content-card reveal-up stagger-1">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">Trad.</span>
+                        <img src="assets/images/tourism/hammam.jpg" alt="Bains Traditionnels" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/hammam.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">حمامات القصبة</h3>
+                        <h4 class="content-card-title-fr">Bains Traditionnels</h4>
+                        <p class="content-card-text text-arabic text-right">فضاءات اجتماعية تطهر الجسد والروح، وتستقبل المناسبات والتحضيرات لعرس القصبة العريق.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 6 -->
+                <div class="card content-card reveal-up stagger-2">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">1516</span>
+                        <img src="assets/images/tourism/ramparts.jpg" alt="Les Remparts" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/ramparts.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">أسوار القصبة</h3>
+                        <h4 class="content-card-title-fr">Les Remparts</h4>
+                        <p class="content-card-text text-arabic text-right">الجدران الدفاعية التي حمت المدينة البيضاء لقرون طويلة من هجمات الأساطيل الأوروبية.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 7 -->
+                <div class="card content-card reveal-up stagger-3">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">Souk</span>
+                        <img src="assets/images/tourism/souk.jpg" alt="Souk" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/souk.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">السوق الجزائري</h3>
+                        <h4 class="content-card-title-fr">Marché Algérien</h4>
+                        <p class="content-card-text text-arabic text-right">أزقة تعبق برائحة التوابل والعود، نابضة بحياة التجارة الشعبية وتبادل الحكايات بين الباعة.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+
+                <!-- Landmark 8 -->
+                <div class="card content-card reveal-up stagger-4">
+                    <div class="arch-container" style="height: 200px;">
+                        <span style="position:absolute; top:10px; right:10px; background:var(--gold); color:var(--ink); padding:2px 10px; border-radius:15px; font-weight:bold; z-index:2; font-size:0.8rem;">1904</span>
+                        <img src="assets/images/tourism/madrasa.jpg" alt="Quran Schools" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                        <span class="img-placeholder" style="display: none;">[ tourism/madrasa.jpg ]</span>
+                    </div>
+                    <div class="content-card-body" style="background: white;">
+                        <h3 class="content-card-title-ar text-arabic" style="font-size: var(--text-xl);">الزوايا</h3>
+                        <h4 class="content-card-title-fr">Écoles Coraniques</h4>
+                        <p class="content-card-text text-arabic text-right">مدارس قرآنية تقليدية كانت منارات للعلم وحفظ القرآن الكريم عبر أجيال المتعلمين في القصبة.</p>
+                        <button class="btn btn-ghost" style="width:100%; font-size:0.9rem;">En savoir plus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WALKING ROUTE (Timeline Layout) -->
+    <section class="section bg-plaster grain-overlay">
+        <div class="container container--narrow">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">تجوّل في التاريخ</span>
+                <h2 class="text-ink">Itinéraire Suggéré</h2>
+                <span class="subtitle">Une balade de 2 heures dans le labyrinthe magique</span>
+            </div>
+
+            <div class="timeline" style="position: relative; padding-left: 40px;">
+                <!-- Vertical Line -->
+                <div style="position: absolute; left: 19px; top: 0; bottom: 0; width: 2px; background: var(--gold); opacity: 0.5;"></div>
+
+                <!-- Stop 1 -->
+                <div class="reveal-up" style="position: relative; margin-bottom: var(--space-2xl);">
+                    <!-- Dot -->
+                    <div style="position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plaster);"></div>
+                    <div class="flex-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+                        <div>
+                            <div class="text-terracotta" style="font-family: var(--font-display); font-size: 2rem; line-height: 1; margin-bottom: 5px;">١</div>
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl);">باب الوادي (المدخل السفلي)</h3>
+                            <h4 style="font-family: var(--font-display); font-style:italic; font-size: 1rem; color: rgba(26,18,8,0.6);">Bab El Oued (Entrée basse)</h4>
+                        </div>
+                        <div style="background: rgba(201,168,76,0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--gold); color: var(--ink);">Durée: 15 min</div>
+                    </div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 1rem; color: rgba(26,18,8,0.8);">ابدأ من الأسفل لتشعر بتدرج صعود المدينة. لاحظ البوابات الخشبية القديمة.</p>
+                </div>
+
+                <!-- Stop 2 -->
+                <div class="reveal-up stagger-1" style="position: relative; margin-bottom: var(--space-2xl);">
+                    <div style="position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--casbah-blue); border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plaster);"></div>
+                    <div class="flex-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+                        <div>
+                            <div class="text-casbah-blue" style="font-family: var(--font-display); font-size: 2rem; line-height: 1; margin-bottom: 5px;">٢</div>
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl);">جامع كتشاوة وساحة الشهداء</h3>
+                            <h4 style="font-family: var(--font-display); font-style:italic; font-size: 1rem; color: rgba(26,18,8,0.6);">Mosquée Ketchaoua & Place des Martyrs</h4>
+                        </div>
+                        <div style="background: rgba(201,168,76,0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--gold); color: var(--ink);">Durée: 30 min</div>
+                    </div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 1rem; color: rgba(26,18,8,0.8);">قلب المدينة النابض. استمتع بمراقبة المعمار الخارجي واستمع لقصص المرشدين في الساحة.</p>
+                </div>
+
+                <!-- Stop 3 -->
+                <div class="reveal-up stagger-2" style="position: relative; margin-bottom: var(--space-2xl);">
+                    <div style="position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plaster);"></div>
+                    <div class="flex-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+                        <div>
+                            <div class="text-terracotta" style="font-family: var(--font-display); font-size: 2rem; line-height: 1; margin-bottom: 5px;">٣</div>
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl);">أزقة الحرفيين (سوق النحاسين)</h3>
+                            <h4 style="font-family: var(--font-display); font-style:italic; font-size: 1rem; color: rgba(26,18,8,0.6);">Le marché des dinandiers</h4>
+                        </div>
+                        <div style="background: rgba(201,168,76,0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--gold); color: var(--ink);">Durée: 45 min</div>
+                    </div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 1rem; color: rgba(26,18,8,0.8);">توقف عند محلات النحاس واستمتع برنين المطارق. فرصة لاقتناء تذكارات أصيلة.</p>
+                </div>
+
+                <!-- Stop 4 -->
+                <div class="reveal-up stagger-3" style="position: relative; margin-bottom: var(--space-2xl);">
+                    <div style="position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--casbah-blue); border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plaster);"></div>
+                    <div class="flex-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+                        <div>
+                            <div class="text-casbah-blue" style="font-family: var(--font-display); font-size: 2rem; line-height: 1; margin-bottom: 5px;">٤</div>
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl);">دار مصطفى باشا</h3>
+                            <h4 style="font-family: var(--font-display); font-style:italic; font-size: 1rem; color: rgba(26,18,8,0.6);">Dar Mustapha Pacha (Musée)</h4>
+                        </div>
+                        <div style="background: rgba(201,168,76,0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--gold); color: var(--ink);">Durée: 20 min</div>
+                    </div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 1rem; color: rgba(26,18,8,0.8);">الدخول إلى القلب المخفي للقصبة. أفنية مبلطة بالزليج وأقواس حدوة الحصان المذهلة.</p>
+                </div>
+
+                <!-- Stop 5 -->
+                <div class="reveal-up stagger-4" style="position: relative;">
+                    <div style="position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--plaster);"></div>
+                    <div class="flex-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+                        <div>
+                            <div class="text-terracotta" style="font-family: var(--font-display); font-size: 2rem; line-height: 1; margin-bottom: 5px;">٥</div>
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl);">شرفة القصبة المطلة على البحر</h3>
+                            <h4 style="font-family: var(--font-display); font-style:italic; font-size: 1rem; color: rgba(26,18,8,0.6);">Vue panoramique (Le point le plus haut)</h4>
+                        </div>
+                        <div style="background: rgba(201,168,76,0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; border: 1px solid var(--gold); color: var(--ink);">Durée: 10 min</div>
+                    </div>
+                    <p class="text-arabic text-right mt-3" style="font-size: 1rem; color: rgba(26,18,8,0.8);">نهاية الجولة بإطلالة بانورامية تأسر الأنفاس على خليج الجزائر العاصمة وقت الغروب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Identical to index) -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

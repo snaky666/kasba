@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | الموسيقى الأصيلة</title>
+    <meta name="description" content="Explorez le patrimoine musical algérien : Chaabi, Malouf, Andalou et Raï.">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        /* Specific Music Page CSS */
+        .vinyl-record {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1a1208 40%, #2a2015 45%, #1a1208 50%, #2a2015 55%, #1a1208 60%, #2a2015 65%, #1a1208 70%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 10px rgba(255,255,255,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .vinyl-label {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-arabic);
+            font-size: 0.7rem;
+            color: #1a1208;
+            font-weight: bold;
+            position: relative;
+        }
+        .vinyl-hole {
+            width: 15px;
+            height: 15px;
+            background: var(--ink);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 2;
+        }
+        .music-genre-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-3xl) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .music-genre-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        @media (max-width: 768px) {
+            .music-genre-row, .music-genre-row:nth-child(even) {
+                flex-direction: column-reverse;
+                gap: var(--space-xl);
+                text-align: center;
+            }
+            .vinyl-container {
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+        }
+        .artist-chip {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.4);
+            border-radius: 20px;
+            font-family: var(--font-arabic);
+            font-size: 0.9rem;
+            color: var(--ivory);
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        .artist-chip:hover {
+            background: var(--gold);
+            color: var(--ink);
+        }
+        
+        /* Audio Player UI Mockup */
+        .audio-player-ui {
+            background: rgba(26,18,8,0.6);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 12px;
+            padding: var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: var(--space-3xl) auto 0 auto;
+        }
+        .player-art {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--terracotta), var(--casbah-blue));
+            flex-shrink: 0;
+        }
+        .player-controls {
+            flex-grow: 1;
+        }
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin: 15px 0;
+            position: relative;
+        }
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 45%;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .progress-fill::after {
+            content:'';
+            position: absolute;
+            right: -4px;
+            top: -3px;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-ink text-ivory">
+
+    <!-- NAVIGATION (Identical but with dark text adjustment handled by JS/CSS normally, here we just use the transparent dark base) -->
+    <nav class="navbar" style="background-color: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">روح الجزائر</a>
+            <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span><span class="active-dot-right"></span></a>
+                <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts</span><span class="active-dot-right"></span></a>
+                <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme</span><span class="active-dot-right"></span></a>
+                <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Musique</span><span class="active-dot-right"></span></a>
+                <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature</span><span class="active-dot-right"></span></a>
+                <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie</span><span class="active-dot-right"></span></a>
+                <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine</span><span class="active-dot-right"></span></a>
+            </div>
+            <div class="lang-toggle"><span class="active-lang">AR</span> | <span>FR</span></div>
+        </div>
+    </nav>
+
+    <!-- MOBILE OVERLAY MENU -->
+    <div class="mobile-nav-overlay"><div class="mobile-nav-links"><a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a></div></div>
+
+    <!-- MUSIC HERO -->
+    <header class="hero parallax" style="background-image: url('assets/images/hero/hero-music.jpg'); background-size: cover; background-position: center; position: relative; min-height: 60vh;">
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <!-- Animated waveform visualization placeholder -->
+        <svg style="position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; opacity: 0.1;" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <path fill="var(--gold)" fill-opacity="1" d="M0,160L40,170.7C80,181,160,203,240,197.3C320,192,400,160,480,160C560,160,640,192,720,208C800,224,880,224,960,202.7C1040,181,1120,139,1200,128C1280,117,1360,139,1400,149.3L1440,160L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path>
+        </svg>
+
+        <div style="position: absolute; inset:0; pointer-events:none;">
+            <div class="anim-float" style="position:absolute; top:30%; left:20%; font-size: 2rem; color:var(--gold); opacity:0.3;">♪</div>
+            <div class="anim-float-complex" style="position:absolute; top:50%; right:20%; font-size: 3rem; color:var(--terracotta); opacity:0.2;">♫</div>
+            <div class="anim-float" style="position:absolute; top:70%; left:30%; font-size: 1.5rem; color:var(--gold); opacity:0.4; animation-delay:1s;">♩</div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="text-arabic text-gold reveal-up" style="font-size: var(--text-4xl); margin-bottom: 5px;">الموسيقى الأصيلة</h1>
+            <h2 class="reveal-up stagger-1" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--ivory); letter-spacing: 2px; text-transform: uppercase;">Patrimoine Musical</h2>
+            <div class="ornament-divider reveal-up stagger-2" style="border-color: var(--plaster);"><div class="ornament-divider-inner" style="background:var(--plaster)"></div></div>
+            <p class="text-arabic reveal-up stagger-3" style="font-size: var(--text-xl); color: var(--plaster);">ألحان تعزف نبض القصبة، بين الشجن والفرح</p>
+        </div>
+    </header>
+
+    <!-- GENRES SECTION -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container container--narrow">
+            
+            <!-- Genre 1: Chaabi -->
+            <div class="music-genre-row reveal-up">
+                <div style="flex: 1;">
+                    <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing:2px; font-size:0.9rem;">MUSIQUE POPULAIRE</span>
+                    <h3 class="text-arabic text-gold" style="font-size: var(--text-3xl); margin: var(--space-xs) 0 var(--space-md) 0;">الشعبي (Chaâbi)</h3>
+                    <p class="text-arabic text-right mb-4" style="font-size: 1.1rem; line-height:1.7;">يعتبر الشعبي الوريث الشرعي للموسيقى الأندلسية الممزوجة بأشعار الملحون. ولد في مقاهي القصبة ليروي هموم الشارع البلدي، قصص الحب، والحنين.</p>
+                    <div class="mt-3 text-right">
+                        <span class="artist-chip">دحمان الحراشي</span>
+                        <span class="artist-chip">الهاشمي قروابي</span>
+                        <span class="artist-chip">العنقى</span>
+                    </div>
+                </div>
+                <div class="vinyl-container" style="flex: 1; display:flex; justify-content:flex-end; padding:0 var(--space-xl);">
+                    <img src="assets/images/music/chaabi.jpg" alt="Chaabi Music" style="width: 250px; height: 250px; border-radius: var(--border-radius-lg); object-fit: cover; box-shadow: var(--shadow-lg);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ music/chaabi.jpg ]</span>
+                </div>
+            </div>
+
+            <!-- Genre 2: Andalou -->
+            <div class="music-genre-row reveal-up">
+                <div style="flex: 1; text-align: left;"> <!-- LTR visual balance -->
+                    <span class="text-casbah-blue" style="font-family: var(--font-display); letter-spacing:2px; font-size:0.9rem; color: #5dade2;">CLASSIQUE</span>
+                    <h3 class="text-arabic text-gold" style="font-size: var(--text-3xl); margin: var(--space-xs) 0 var(--space-md) 0;">الموسيقى الأندلسية</h3>
+                    <p class="text-arabic text-right mb-4" style="font-size: 1.1rem; line-height:1.7;">موسيقى كلاسيكية راقية تعود جذورها إلى الأندلس، تعتمد على نوبات فنية (متتالية موسيقية) تحاكي حالات النفس الإنسانية.</p>
+                    <div class="mt-3 text-right">
+                        <span class="artist-chip" style="background:rgba(93,173,226,0.15); border-color:rgba(93,173,226,0.5);">نوبة زدان</span>
+                        <span class="artist-chip" style="background:rgba(93,173,226,0.15); border-color:rgba(93,173,226,0.5);">بهجة رحال</span>
+                        <span class="artist-chip" style="background:rgba(93,173,226,0.15); border-color:rgba(93,173,226,0.5);">الصنعة</span>
+                    </div>
+                </div>
+                <div class="vinyl-container" style="flex: 1; display:flex; justify-content:flex-start; padding:0 var(--space-xl);">
+                    <img src="assets/images/music/andalusian.jpg" alt="Andalusian Music" style="width: 250px; height: 250px; border-radius: var(--border-radius-lg); object-fit: cover; box-shadow: var(--shadow-lg);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ music/andalusian.jpg ]</span>
+                </div>
+            </div>
+
+            <!-- Genre 3: Malouf -->
+            <div class="music-genre-row reveal-up">
+                <div style="flex: 1;">
+                    <span class="text-mosaic-teal" style="font-family: var(--font-display); letter-spacing:2px; font-size:0.9rem; color: #48c9b0;">ÉCOLE DE CONSTANTINE</span>
+                    <h3 class="text-arabic text-gold" style="font-size: var(--text-3xl); margin: var(--space-xs) 0 var(--space-md) 0;">المالوف (Malouf)</h3>
+                    <p class="text-arabic text-right mb-4" style="font-size: 1.1rem; line-height:1.7;">يمثل المالوف المدرسة القسنطينية من الموسيقى الأندلسية، ويتميز بإيقاعاته السريعة واستخدام جوقي خاص يعتمد أساسا على الكمان والعود.</p>
+                    <div class="mt-3 text-right">
+                        <span class="artist-chip" style="background:rgba(72,201,176,0.15); border-color:rgba(72,201,176,0.5);">محمد الطاهر الفرقاني</span>
+                        <span class="artist-chip" style="background:rgba(72,201,176,0.15); border-color:rgba(72,201,176,0.5);">حمدي بناني</span>
+                    </div>
+                </div>
+                <div class="vinyl-container" style="flex: 1; display:flex; justify-content:flex-end; padding:0 var(--space-xl);">
+                    <img src="assets/images/music/malouf.jpg" alt="Malouf Music" style="width: 250px; height: 250px; border-radius: var(--border-radius-lg); object-fit: cover; box-shadow: var(--shadow-lg);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ music/malouf.jpg ]</span>
+                </div>
+            </div>
+
+            <!-- Genre 4: Raï -->
+            <div class="music-genre-row reveal-up" style="border-bottom:none;">
+                <div style="flex: 1; text-align: left;">
+                    <span style="font-family: var(--font-display); letter-spacing:2px; font-size:0.9rem; color: #e74c3c;">CHANT DU MONDE</span>
+                    <h3 class="text-arabic text-gold" style="font-size: var(--text-3xl); margin: var(--space-xs) 0 var(--space-md) 0;">الراي (Raï)</h3>
+                    <p class="text-arabic text-right mb-4" style="font-size: 1.1rem; line-height:1.7;">موسيقى عالمية نشأت في الغرب الجزائري، تعبر بكلمات عامية بسيطة عن طموحات الشباب وآلامهم مستخدمة آلات عصرية وتقليدية.</p>
+                    <div class="mt-3 text-right">
+                        <span class="artist-chip" style="background:rgba(231,76,60,0.15); border-color:rgba(231,76,60,0.5);">الشاب خالد</span>
+                        <span class="artist-chip" style="background:rgba(231,76,60,0.15); border-color:rgba(231,76,60,0.5);">الشاب مامي</span>
+                        <span class="artist-chip" style="background:rgba(231,76,60,0.15); border-color:rgba(231,76,60,0.5);">حسني</span>
+                    </div>
+                </div>
+                <div class="vinyl-container" style="flex: 1; display:flex; justify-content:flex-start; padding:0 var(--space-xl);">
+                    <img src="assets/images/music/rai.jpg" alt="Rai Music" style="width: 250px; height: 250px; border-radius: var(--border-radius-lg); object-fit: cover; box-shadow: var(--shadow-lg);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ music/rai.jpg ]</span>
+                </div>
+            </div>
+
+            <!-- Audio Player Mockup -->
+            <div class="audio-player-ui reveal-up">
+                <div class="player-art flex-center" style="position: relative;">
+                    <img src="assets/images/music/album-art.jpg" alt="Album Art" style="width: 100%; height: 100%; border-radius: 8px; object-fit: cover;" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ music/album-art.jpg ]</span>
+                </div>
+                <div class="player-controls">
+                    <div class="flex-between">
+                        <div>
+                            <h4 class="text-arabic text-gold" style="font-size: 1.2rem; margin:0; line-height:1.2;">يا الرايح</h4>
+                            <div style="font-size: 0.8rem; color: var(--plaster); opacity:0.8; font-family: var(--font-display);">Dahmane El Harrachi</div>
+                        </div>
+                        <div style="font-size: 0.8rem; font-family: sans-serif; opacity:0.6;">02:14 / 05:32</div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    
+                    <div class="flex-center" style="gap: var(--space-md);">
+                        <button style="color:var(--ivory); font-size:1.2rem; cursor:pointer;">⏮</button>
+                        <button style="color:var(--gold); font-size:2rem; cursor:pointer; transform:scale(1.1);">⏯</button>
+                        <button style="color:var(--ivory); font-size:1.2rem; cursor:pointer;">⏭</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- INSTRUMENTS GRID -->
+    <section class="section" style="background: rgba(26,18,8,0.5); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center">
+            <h2 class="text-gold mb-5" style="font-family: var(--font-display); font-size: var(--text-3xl); margin-bottom: var(--space-2xl);">Instruments Traditionnels</h2>
+            
+            <div class="grid-3">
+                <div class="reveal-up"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/mandole.jpg" alt="Mandole" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/mandole.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">المندول (Mandole)</h4><p class="text-arabic" style="opacity:0.8;">الآلة الوترية الأم في الموسيقى الشعبية.</p></div>
+                <div class="reveal-up stagger-1"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/derbouka.jpg" alt="Derbouka" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/derbouka.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">الدربوكة (Derbouka)</h4><p class="text-arabic" style="opacity:0.8;">إيقاع القلب في الموسيقى المغاربية.</p></div>
+                <div class="reveal-up stagger-2"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/oud.jpg" alt="Oud" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/oud.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">العود (Oud)</h4><p class="text-arabic" style="opacity:0.8;">سلطان الآلات في الموسيقى الأندلسية الكلاسيكية.</p></div>
+                
+                <div class="reveal-up mt-4"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/gasba.jpg" alt="Gasba" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/gasba.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">القصبة (Gasba)</h4><p class="text-arabic" style="opacity:0.8;">ناي تقليدي يبعث الشجن البقيعي في الراي البديوي.</p></div>
+                <div class="reveal-up stagger-1 mt-4"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/bendir.jpg" alt="Bendir" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/bendir.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">البندير (Bendir)</h4><p class="text-arabic" style="opacity:0.8;">طبل إطار يستخدم في الإنشاد الصوفي.</p></div>
+                <div class="reveal-up stagger-2 mt-4"><div style="position:relative; width: 120px; height: 120px; margin: 0 auto 15px auto;"><img src="assets/images/music/violon.jpg" alt="Alto/Violon" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold);" loading="lazy" onerror="this.parentElement.classList.add('img-missing')"><span class="img-placeholder" style="display: none; font-size: 0.6rem;">[ music/violon.jpg ]</span></div><h4 class="text-arabic text-gold" style="font-size:1.5rem;">الكمنجة (Alto/Violon)</h4><p class="text-arabic" style="opacity:0.8;">يعزف أفقياً على الركبة في الفرق الأندلسية.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Dark specific adjustments handled automatically by inherits) -->
+    <footer class="site-footer" style="border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

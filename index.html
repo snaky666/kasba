@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<!-- Base direction ltr to control layout, but specific arabic text will be RTL -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روح الجزائر | القصبة</title>
+    <meta name="description" content="Découvrez la Casbah d'Alger, cœur vivant de la culture algérienne.">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="bg-ivory">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container container--wide nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 24 24"><path d="M12,2A10,10,0,1,0,22,12A10,10,0,0,0,12,2Zm0,18A8,8,0,1,1,20,12A8,8,0,0,1,12,20ZM14.33,7.67a1,1,0,0,0-1.41-1.41,7,7,0,1,0,0,11.48,1,1,0,0,0,1.41-1.41,5,5,0,1,1,0-8.66Z"/></svg>
+                روح الجزائر
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Desktop Links -->
+            <div class="nav-links nav-items-desktop">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-item-ar">الرئيسية</span>
+                    <span class="nav-item-fr">Accueil</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="arts.html" class="nav-item">
+                    <span class="nav-item-ar">الفنون</span>
+                    <span class="nav-item-fr">Arts</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="tourism.html" class="nav-item">
+                    <span class="nav-item-ar">السياحة</span>
+                    <span class="nav-item-fr">Tourisme</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="music.html" class="nav-item">
+                    <span class="nav-item-ar">الموسيقى</span>
+                    <span class="nav-item-fr">Musique</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="literature.html" class="nav-item">
+                    <span class="nav-item-ar">الأدب</span>
+                    <span class="nav-item-fr">Littérature</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="gallery.html" class="nav-item">
+                    <span class="nav-item-ar">المعرض</span>
+                    <span class="nav-item-fr">Galerie</span>
+                    <span class="active-dot-right"></span>
+                </a>
+                <a href="cuisine.html" class="nav-item">
+                    <span class="nav-item-ar">المطبخ</span>
+                    <span class="nav-item-fr">Cuisine</span>
+                    <span class="active-dot-right"></span>
+                </a>
+            </div>
+
+            <!-- Language Toggle (Visual) -->
+            <div class="lang-toggle">
+                <span class="active-lang">AR</span> | <span>FR</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE OVERLAY MENU -->
+    <div class="mobile-nav-overlay">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-item"><span class="nav-item-ar">الرئيسية</span><span class="nav-item-fr">Accueil</span></a>
+            <a href="arts.html" class="nav-item"><span class="nav-item-ar">الفنون</span><span class="nav-item-fr">Arts & Artisanat</span></a>
+            <a href="tourism.html" class="nav-item"><span class="nav-item-ar">السياحة</span><span class="nav-item-fr">Tourisme Médina</span></a>
+            <a href="music.html" class="nav-item"><span class="nav-item-ar">الموسيقى</span><span class="nav-item-fr">Patrimoine Musical</span></a>
+            <a href="literature.html" class="nav-item"><span class="nav-item-ar">الأدب</span><span class="nav-item-fr">Littérature & Poésie</span></a>
+            <a href="gallery.html" class="nav-item"><span class="nav-item-ar">المعرض</span><span class="nav-item-fr">Galerie Photo</span></a>
+            <a href="cuisine.html" class="nav-item"><span class="nav-item-ar">المطبخ</span><span class="nav-item-fr">Cuisine Traditionnelle</span></a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero hero-full parallax" style="background-image: url('assets/images/hero/hero-main.jpg'); background-size: cover; background-position: center; position: relative;">
+        <!-- Add a subtle dark overlay for text readability -->
+        <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
+        <div class="hero-bg-pattern" style="z-index: 1;"></div>
+        <div class="hero-content arch-frame" style="position: relative; z-index: 2; background: rgba(27, 79, 114, 0.4); padding: var(--space-5xl) var(--space-xl); backdrop-filter: blur(5px);">
+            <!-- Title with JS generated letter animation -->
+            <h1 class="hero-title-animate text-arabic" style="font-size: var(--text-hero); color: var(--ivory); margin-bottom: var(--space-md); text-shadow: 0 4px 20px rgba(0,0,0,0.5);">القصبة</h1>
+            
+            <p class="anim-fade-up stagger-6" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--gold); letter-spacing: 0.1em; margin-bottom: var(--space-2xl);">
+                Cœur vivant de la culture algérienne
+            </p>
+            
+            <a href="#about" class="btn btn-primary btn-arch anim-fade-up stagger-8">اكتشف / Découvrir</a>
+        </div>
+    </header>
+
+    <!-- MARQUEE BAR -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <div class="marquee-item">
+                صنفت تراثا عالميا من طرف اليونسكو <span class="sep">&bull;</span> Classée Patrimoine Mondial de l'UNESCO <span class="sep">&bull;</span>
+                أكثر من 1000 سنة من التاريخ <span class="sep">&bull;</span> Plus de 1000 ans d'histoire <span class="sep">&bull;</span>
+                هندسة معمارية عثمانية وأندلسية <span class="sep">&bull;</span> Architecture ottomane et andalouse <span class="sep">&bull;</span>
+                روح الثورة الجزائرية <span class="sep">&bull;</span> L'âme de la révolution algérienne <span class="sep">&bull;</span>
+            </div>
+            <!-- Duplicate for seamless repeat -->
+            <div class="marquee-item">
+                صنفت تراثا عالميا من طرف اليونسكو <span class="sep">&bull;</span> Classée Patrimoine Mondial de l'UNESCO <span class="sep">&bull;</span>
+                أكثر من 1000 سنة من التاريخ <span class="sep">&bull;</span> Plus de 1000 ans d'histoire <span class="sep">&bull;</span>
+                هندسة معمارية عثمانية وأندلسية <span class="sep">&bull;</span> Architecture ottomane et andalouse <span class="sep">&bull;</span>
+                روح الثورة الجزائرية <span class="sep">&bull;</span> L'âme de la révolution algérienne <span class="sep">&bull;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section bg-ivory">
+        <div class="container grid-2">
+            <!-- Left: History Photo -->
+            <div class="reveal-left" style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25);">
+                <img src="assets/images/casbah-history.jpg"
+                     alt="زقاق من القصبة"
+                     style="width: 100%; height: 100%; min-height: 400px; object-fit: cover; display: block;"
+                     loading="lazy"
+                     onerror="this.parentElement.classList.add('img-missing')">
+                <span class="img-placeholder" style="display: none;">[ casbah-history.jpg ]</span>
+            </div>
+            
+            <!-- Right: Text Content -->
+            <div class="flex-col flex-gap-lg flex-center reveal-right" style="align-items: flex-start;">
+                <div class="flex" style="gap: var(--space-md);">
+                    <div class="accent-line"></div>
+                    <div>
+                        <h2 class="text-arabic text-gold" style="font-size: var(--text-3xl);">تاريخ القصبة</h2>
+                        <h3 style="font-family:var(--font-display); font-size: var(--text-xl); color: var(--terracotta);">Histoire de la Casbah</h3>
+                    </div>
+                </div>
+                
+                <p class="text-arabic lead" style="text-align: right; width: 100%;">
+                    مبنية على تل مطل على البحر الأبيض المتوسط، تمثل القصبة نوعا فريدا من المدن الإسلامية. تأسست في القرن العاشر على أنقاض إيكوسيوم الفينيقية القديمة.
+                </p>
+                
+                <p style="font-size: var(--text-lg); color: rgba(26,18,8,0.7);">
+                    Bâtie sur une colline surplombant la Méditerranée, la Casbah constitue un type exceptionnel de médina islamique. Inscrite au patrimoine mondial de l'UNESCO depuis 1992, elle abrite des mosquées séculaires, des palais ottomans et une architecture vernaculaire unique.
+                </p>
+                
+                <a href="tourism.html" class="btn btn-outline" style="color: var(--casbah-blue); border-color: var(--casbah-blue);">En savoir plus &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREVIEW GRID SECTION -->
+    <section class="section bg-plaster grain-overlay">
+        <div class="container section-header">
+            <div class="section-title-wrap reveal-up">
+                <span class="arabic-title">رحلة في قلب الثقافة</span>
+                <h2>Exploration Culturelle</h2>
+                <span class="subtitle">Découvrez les différentes facettes de l'âme algérienne</span>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Arts Card -->
+                <div class="card card-hover-bleed reveal-up stagger-1">
+                    <div class="corner-ornament corner-ornament—tl"></div>
+                    <div class="corner-ornament corner-ornament—tr"></div>
+                    <div class="corner-ornament corner-ornament—bl"></div>
+                    <div class="corner-ornament corner-ornament—br"></div>
+                    
+                    <a href="arts.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/arts/zellige.jpg" alt="Arts et artisanat algérien" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ arts/zellige.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">الفنون والحرف</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">ARTS & ARTISANAT</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Tourism Card -->
+                <div class="card card-hover-bleed reveal-up stagger-2">
+                    <div class="corner-ornament corner-ornament—tl"></div><div class="corner-ornament corner-ornament—tr"></div><div class="corner-ornament corner-ornament—bl"></div><div class="corner-ornament corner-ornament—br"></div>
+                    <a href="tourism.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/tourism/ketchaoua.jpg" alt="Tourisme et monuments algérois" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ tourism/ketchaoua.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">المعالم السياحية</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">TOURISME</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Music Card -->
+                <div class="card card-hover-bleed reveal-up stagger-3">
+                    <div class="corner-ornament corner-ornament—tl"></div><div class="corner-ornament corner-ornament—tr"></div><div class="corner-ornament corner-ornament—bl"></div><div class="corner-ornament corner-ornament—br"></div>
+                    <a href="music.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/music/chaabi.jpg" alt="Musique traditionnelle algérienne" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ music/chaabi.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">الموسيقى الأصيلة</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">MUSIQUE</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Literature Card -->
+                <div class="card card-hover-bleed reveal-up stagger-1">
+                    <div class="corner-ornament corner-ornament—tl"></div><div class="corner-ornament corner-ornament—tr"></div><div class="corner-ornament corner-ornament—bl"></div><div class="corner-ornament corner-ornament—br"></div>
+                    <a href="literature.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/authors/kateb-yacine.jpg" alt="Littérature et poésie algérienne" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ authors/kateb-yacine.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">الأدب والشعر</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">LITTÉRATURE</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Card -->
+                <div class="card card-hover-bleed reveal-up stagger-2">
+                    <div class="corner-ornament corner-ornament—tl"></div><div class="corner-ornament corner-ornament—tr"></div><div class="corner-ornament corner-ornament—bl"></div><div class="corner-ornament corner-ornament—br"></div>
+                    <a href="gallery.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/gallery/architecture/arch-01.jpg" alt="Galerie de la médina" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ gallery/architecture/arch-01.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">معرض الصور</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">GALERIE</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Cuisine Card -->
+                <div class="card card-hover-bleed reveal-up stagger-3">
+                    <div class="corner-ornament corner-ornament—tl"></div><div class="corner-ornament corner-ornament—tr"></div><div class="corner-ornament corner-ornament—bl"></div><div class="corner-ornament corner-ornament—br"></div>
+                    <a href="cuisine.html" style="display: block; height: 100%;">
+                        <div class="arch-container" style="height: 220px;">
+                            <img src="assets/images/cuisine/couscous.jpg" alt="Cuisine traditionnelle algérienne" class="arch-image" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
+                            <span class="img-placeholder" style="display: none;">[ cuisine/couscous.jpg ]</span>
+                        </div>
+                        <div class="card-body" style="text-align: center;">
+                            <h3 class="text-arabic text-casbah-blue" style="font-size: var(--text-2xl); margin-bottom: 5px;">المطبخ التقليدي</h3>
+                            <span class="text-terracotta" style="font-family: var(--font-display); letter-spacing: 2px;">CUISINE</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CULTURAL HIGHLIGHTS STRIP -->
+    <section class="section" style="padding: 0; background: var(--casbah-blue); overflow: hidden;">
+        <div class="flex" style="flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <!-- Tile 1 -->
+            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
+                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">1992</div>
+                <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">تراث عالمي</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">INSCRIT À L'UNESCO</div>
+            </div>
+            <!-- Tile 2 -->
+            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--terracotta); color: white; text-align: center;">
+                <div class="text-ivory" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">122</div>
+                <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">عدد الأزقة</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">RUELLES HISTORIQUES</div>
+            </div>
+            <!-- Tile 3 -->
+            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
+                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">105</div>
+                <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">مساحة بالهكتار</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">HECTARES DE SURFACE</div>
+            </div>
+            <!-- Tile 4 -->
+            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--terracotta); color: white; text-align: center;">
+                <div class="text-ivory" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">1500</div>
+                <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">مبنى تاريخي</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">BÂTIMENTS HISTORIQUES</div>
+            </div>
+            <!-- Tile 5 -->
+            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
+                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">XIV</div>
+                <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">القرن الرابع عشر</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">SIÈCLE DE FONDATION</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-frieze"></div>
+        <div class="container container--wide">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">روح الجزائر</div>
+                    <div class="footer-quote text-arabic">"إن التاريخ في ظاهره لا يزيد عن الإخبار، ولكن في باطنه نظر وتحقيق"</div>
+                    <div class="footer-quote-fr">"L'histoire est un art qui, à son extérieur, n'est qu'un récit continuel, mais à son intérieur, un examen et une recherche approfondie." — Ibn Khaldoun</div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">استكشف / Explorer</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Accueil <span class="text-arabic">الرئيسية</span></a>
+                        <a href="tourism.html" class="footer-link">Tourisme <span class="text-arabic">السياحة</span></a>
+                        <a href="gallery.html" class="footer-link">Galerie <span class="text-arabic">المعرض</span></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">تواصل معنا / Contact</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">contact@casbah-alger.dz</a>
+                        <a href="#" class="footer-link">+213 (0) 21 00 00 00</a>
+                        <div class="flex-gap" style="margin-top: var(--space-md); display: flex;">
+                            <!-- Social icons placeholder -->
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf09a;</div>
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf099;</div>
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: flex; align-items:center; justify-content:center; color: var(--ink);">&#xf16d;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casbah Algérie. Tous droits réservés.</p>
+                <p class="text-arabic">جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
