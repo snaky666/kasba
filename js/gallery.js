@@ -63,8 +63,7 @@ function initLightbox() {
     <div class="lightbox-content">
       <button class="lightbox-close" aria-label="Close">&times;</button>
       <div class="lightbox-image-container">
-        <!-- Reusing the css gradient background instead of img tag since we use placeholders -->
-        <div id="lightbox-image" class="lightbox-image-placeholder"></div>
+        <img id="lightbox-image" src="" alt="" class="lightbox-actual-image">
       </div>
       <div class="lightbox-caption">
         <h3 id="lightbox-title-ar" class="text-arabic text-gold"></h3>
@@ -114,10 +113,12 @@ function initLightbox() {
       overflow: hidden;
       box-shadow: var(--shadow-lg);
     }
-    .lightbox-image-placeholder {
-      width: 100%;
-      height: 100%;
-      background: var(--casbah-blue);
+    .lightbox-actual-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      margin: auto;
     }
     .lightbox-caption {
       text-align: center;
@@ -215,14 +216,11 @@ function initLightbox() {
 
   function updateLightboxContent() {
     const item = currentItems[currentIndex];
+    const itemImg = item.querySelector('.arch-image');
     
-    // Extract data from the item
-    // Getting gradient class
-    const placeholderClasses = Array.from(item.querySelector('.arch-image').classList);
-    const bgClass = placeholderClasses.find(c => c.startsWith('placeholder-')) || 'placeholder-arch';
-    
-    // Reset background and apply new gradient class
-    lbImage.className = 'lightbox-image-placeholder ' + bgClass;
+    // Set image source and alt text
+    lbImage.src = itemImg.src;
+    lbImage.alt = itemImg.alt;
     
     // Set titles
     const titleAr = item.querySelector('.gallery-overlay-ar').textContent;
