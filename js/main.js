@@ -8,7 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initIntersectionObserver();
   initLanguageToggle();
+  initFlipCardTouch();
+  initTourismVisitorInfo();
 });
+
+/* ============================================================
+   FIX PARALLAX — Disable on mobile for performance
+   ============================================================ */
+const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
 
 /* ============================================================
    NAVIGATION & SCROLL SPY
@@ -127,4 +134,27 @@ function initLanguageToggle() {
       // Here it just toggles the visual state for demo purposes
     });
   });
+}
+
+/* ============================================================
+   FLIP CARD TOUCH SUPPORT (Cuisine page)
+   ============================================================ */
+function initFlipCardTouch() {
+  const flipCards = document.querySelectorAll('.flip-card-container');
+  if (!flipCards.length) return;
+
+  flipCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const inner = card.querySelector('.flip-card-inner');
+      if (!inner) return;
+      inner.classList.toggle('flipped');
+    });
+  });
+}
+
+/* ============================================================
+   TOURISM VISITOR INFO — Make responsive
+   ============================================================ */
+function initTourismVisitorInfo() {
+  // Nothing special needed; handled by CSS flex-wrap
 }

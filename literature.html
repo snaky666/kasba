@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 
     <style>
         .book-silhouette {
@@ -48,12 +49,26 @@
             box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
         }
         .quote-wall-item {
-            padding: var(--space-4xl) var(--space-2xl);
+            padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
             text-align: center;
             border-bottom: 2px solid rgba(255,255,255,0.1);
         }
         .sepia-filter {
             filter: sepia(0.6) contrast(1.1) brightness(0.9);
+        }
+        @media (max-width: 768px) {
+            .grid-3.text-center {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .author-portrait {
+                width: 90px;
+                height: 110px;
+            }
+        }
+        @media (max-width: 480px) {
+            .grid-3.text-center {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>

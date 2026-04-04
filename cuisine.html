@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 
     <style>
         .spice-text-bg {
@@ -138,6 +139,25 @@
             0% { transform: translate(-50%, 20px) scale(0.8); opacity: 0; }
             50% { opacity: 0.5; }
             100% { transform: translate(-50%, -40px) scale(1.5); opacity: 0; }
+        }
+
+        /* Responsive flip cards */
+        @media (max-width: 768px) {
+            .flip-card-container {
+                height: auto !important;
+                min-height: 380px;
+            }
+            .flip-card-container:hover .flip-card-inner {
+                transform: none;
+            }
+            .flip-card-inner.flipped {
+                transform: rotateY(180deg);
+            }
+        }
+        @media (max-width: 480px) {
+            .grid-4 .flip-card-container {
+                min-height: 340px;
+            }
         }
     </style>
 </head>

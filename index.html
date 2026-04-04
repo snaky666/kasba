@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body class="bg-ivory">
 
@@ -90,11 +91,11 @@
         <!-- Add a subtle dark overlay for text readability -->
         <div style="position: absolute; inset: 0; background: rgba(27,79,114,0.55); z-index: 0;"></div>
         <div class="hero-bg-pattern" style="z-index: 1;"></div>
-        <div class="hero-content arch-frame" style="position: relative; z-index: 2; background: rgba(27, 79, 114, 0.4); padding: var(--space-5xl) var(--space-xl); backdrop-filter: blur(5px);">
+        <div class="hero-content arch-frame" style="position: relative; z-index: 2; background: rgba(27, 79, 114, 0.4); backdrop-filter: blur(5px); border-radius: var(--border-radius-lg);">
             <!-- Title with JS generated letter animation -->
-            <h1 class="hero-title-animate text-arabic" style="font-size: var(--text-hero); color: var(--ivory); margin-bottom: var(--space-md); text-shadow: 0 4px 20px rgba(0,0,0,0.5);">القصبة</h1>
+            <h1 class="hero-title-animate text-arabic" style="font-size: var(--text-hero); color: var(--ivory); margin-bottom: var(--space-md); text-shadow: 0 4px 20px rgba(0,0,0,0.5); line-height: 1.1;">القصبة</h1>
             
-            <p class="anim-fade-up stagger-6" style="font-family: var(--font-display); font-size: var(--text-2xl); color: var(--gold); letter-spacing: 0.1em; margin-bottom: var(--space-2xl);">
+            <p class="anim-fade-up stagger-6" style="font-family: var(--font-display); font-size: clamp(1rem, 3vw, 1.6rem); color: var(--gold); letter-spacing: 0.08em; margin-bottom: var(--space-2xl);">
                 Cœur vivant de la culture algérienne
             </p>
             
@@ -123,43 +124,45 @@
 
     <!-- ABOUT SECTION -->
     <section id="about" class="section bg-ivory">
-        <div class="container grid-2">
-            <!-- Left: History Photo -->
-            <div class="reveal-left" style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25);">
-                <img src="assets/images/casbah-history.jpg"
-                     alt="زقاق من القصبة"
-                     style="width: 100%; height: 100%; min-height: 400px; object-fit: cover; display: block;"
-                     loading="lazy"
-                     onerror="this.parentElement.classList.add('img-missing')">
-                <span class="img-placeholder" style="display: none;">[ casbah-history.jpg ]</span>
-            </div>
-            
-            <!-- Right: Text Content -->
-            <div class="flex-col flex-gap-lg flex-center reveal-right" style="align-items: flex-start;">
-                <div class="flex" style="gap: var(--space-md);">
-                    <div class="accent-line"></div>
-                    <div>
-                        <h2 class="text-arabic text-gold" style="font-size: var(--text-3xl);">تاريخ القصبة</h2>
-                        <h3 style="font-family:var(--font-display); font-size: var(--text-xl); color: var(--terracotta);">Histoire de la Casbah</h3>
-                    </div>
+        <div class="container">
+            <div class="grid-2 about-grid">
+                <!-- Left: History Photo -->
+                <div class="reveal-left" style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25); min-height: 300px;">
+                    <img src="assets/images/casbah-history.jpg"
+                         alt="زقاق من القصبة"
+                         style="width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block;"
+                         loading="lazy"
+                         onerror="this.parentElement.classList.add('img-missing')">
+                    <span class="img-placeholder" style="display: none;">[ casbah-history.jpg ]</span>
                 </div>
                 
-                <p class="text-arabic lead" style="text-align: right; width: 100%;">
-                    مبنية على تل مطل على البحر الأبيض المتوسط، تمثل القصبة نوعا فريدا من المدن الإسلامية. تأسست في القرن العاشر على أنقاض إيكوسيوم الفينيقية القديمة.
-                </p>
-                
-                <p style="font-size: var(--text-lg); color: rgba(26,18,8,0.7);">
-                    Bâtie sur une colline surplombant la Méditerranée, la Casbah constitue un type exceptionnel de médina islamique. Inscrite au patrimoine mondial de l'UNESCO depuis 1992, elle abrite des mosquées séculaires, des palais ottomans et une architecture vernaculaire unique.
-                </p>
-                
-                <a href="tourism.html" class="btn btn-outline" style="color: var(--casbah-blue); border-color: var(--casbah-blue);">En savoir plus &rarr;</a>
+                <!-- Right: Text Content -->
+                <div class="flex-col flex-gap-lg flex-center reveal-right" style="align-items: flex-start;">
+                    <div class="flex" style="gap: var(--space-md);">
+                        <div class="accent-line"></div>
+                        <div>
+                            <h2 class="text-arabic text-gold" style="font-size: var(--text-3xl);">تاريخ القصبة</h2>
+                            <h3 style="font-family:var(--font-display); font-size: var(--text-xl); color: var(--terracotta);">Histoire de la Casbah</h3>
+                        </div>
+                    </div>
+                    
+                    <p class="text-arabic lead" style="text-align: right; width: 100%;">
+                        مبنية على تل مطل على البحر الأبيض المتوسط، تمثل القصبة نوعا فريدا من المدن الإسلامية. تأسست في القرن العاشر على أنقاض إيكوسيوم الفينيقية القديمة.
+                    </p>
+                    
+                    <p style="font-size: var(--text-lg); color: rgba(26,18,8,0.7);">
+                        Bâtie sur une colline surplombant la Méditerranée, la Casbah constitue un type exceptionnel de médina islamique. Inscrite au patrimoine mondial de l'UNESCO depuis 1992, elle abrite des mosquées séculaires, des palais ottomans et une architecture vernaculaire unique.
+                    </p>
+                    
+                    <a href="tourism.html" class="btn btn-outline" style="color: var(--casbah-blue); border-color: var(--casbah-blue);">En savoir plus &rarr;</a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- PREVIEW GRID SECTION -->
     <section class="section bg-plaster grain-overlay">
-        <div class="container section-header">
+        <div class="container">
             <div class="section-title-wrap reveal-up">
                 <span class="arabic-title">رحلة في قلب الثقافة</span>
                 <h2>Exploration Culturelle</h2>
@@ -267,36 +270,36 @@
 
     <!-- CULTURAL HIGHLIGHTS STRIP -->
     <section class="section" style="padding: 0; background: var(--casbah-blue); overflow: hidden;">
-        <div class="flex" style="flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <div class="cultural-tiles-wrap">
             <!-- Tile 1 -->
-            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
-                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">1992</div>
+            <div class="cultural-tile" style="background: var(--casbah-blue);">
+                <div class="text-gold" style="font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-display); line-height: 1;">1992</div>
                 <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">تراث عالمي</div>
-                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">INSCRIT À L'UNESCO</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 1px;">INSCRIT À L'UNESCO</div>
             </div>
             <!-- Tile 2 -->
-            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--terracotta); color: white; text-align: center;">
-                <div class="text-ivory" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">122</div>
+            <div class="cultural-tile" style="background: var(--terracotta);">
+                <div class="text-ivory" style="font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-display); line-height: 1;">122</div>
                 <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">عدد الأزقة</div>
-                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">RUELLES HISTORIQUES</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 1px;">RUELLES HISTORIQUES</div>
             </div>
             <!-- Tile 3 -->
-            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
-                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">105</div>
+            <div class="cultural-tile" style="background: var(--casbah-blue);">
+                <div class="text-gold" style="font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-display); line-height: 1;">105</div>
                 <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">مساحة بالهكتار</div>
-                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">HECTARES DE SURFACE</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 1px;">HECTARES DE SURFACE</div>
             </div>
             <!-- Tile 4 -->
-            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--terracotta); color: white; text-align: center;">
-                <div class="text-ivory" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">1500</div>
+            <div class="cultural-tile" style="background: var(--terracotta);">
+                <div class="text-ivory" style="font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-display); line-height: 1;">1500</div>
                 <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">مبنى تاريخي</div>
-                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">BÂTIMENTS HISTORIQUES</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 1px;">BÂTIMENTS HISTORIQUES</div>
             </div>
             <!-- Tile 5 -->
-            <div style="flex: 0 0 auto; width: 300px; padding: var(--space-2xl); background: var(--casbah-blue); color: white; text-align: center;">
-                <div class="text-gold" style="font-size: 4rem; font-family: var(--font-display); line-height: 1;">XIV</div>
+            <div class="cultural-tile" style="background: var(--casbah-blue);">
+                <div class="text-gold" style="font-size: clamp(2.5rem, 6vw, 4rem); font-family: var(--font-display); line-height: 1;">XIV</div>
                 <div class="text-arabic" style="font-size: var(--text-lg); margin: var(--space-sm) 0;">القرن الرابع عشر</div>
-                <div style="font-size: 0.8rem; opacity: 0.8; letter-spacing: 1px;">SIÈCLE DE FONDATION</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 1px;">SIÈCLE DE FONDATION</div>
             </div>
         </div>
     </section>
